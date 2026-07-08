@@ -6,9 +6,9 @@ spring:
     name: hm-dianping
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/hm-dianping?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: root
-    password: 123456
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/hm-dianping?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123456}
   ai:
     openai:
       base-url: ${SPRING_AI_OPENAI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode}
@@ -29,9 +29,9 @@ spring:
           host: ${SPRING_AI_MILVUS_HOST:localhost}
           port: ${SPRING_AI_MILVUS_PORT:19530}
   redis:
-    password: 123456
-    host: localhost
-    port: 6379
+    password: ${REDIS_PASSWORD:123456}
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
     lettuce:
       pool:
         max-active: 10
